@@ -3,7 +3,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { OctagonAlert } from "lucide-react";
 import { useForm } from "react-hook-form";
-import { FaGoogle, FaGithub } from "react-icons/fa"
+import { FaGoogle, FaGithub } from "react-icons/fa";
 
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
@@ -32,8 +32,6 @@ export const SignInView = () => {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
-
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -43,46 +41,45 @@ export const SignInView = () => {
   });
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
-    setError(null)
-    setPending(true)
+    setError(null);
+    setPending(true);
 
-
-    authClient.signIn.email({
-      email: data.email,
-      password: data.password,
-      callbackURL: "/"
-
-    },
+    authClient.signIn.email(
+      {
+        email: data.email,
+        password: data.password,
+        callbackURL: "/",
+      },
       {
         onSuccess: () => {
-          setPending(false)
+          setPending(false);
           router.push("/");
         },
         onError: ({ error }) => {
           setError(error.message);
-        }
-      }
+        },
+      },
     );
-  }
+  };
   const onSocial = async (provider: "github" | "google") => {
-    setError(null)
-    setPending(true)
+    setError(null);
+    setPending(true);
 
-
-    authClient.signIn.social({
-      provider: provider,
-    },
+    authClient.signIn.social(
+      {
+        provider: provider,
+      },
       {
         onSuccess: () => {
-          setPending(false)
+          setPending(false);
           router.push("/");
         },
         onError: ({ error }) => {
           setError(error.message);
-        }
-      }
+        },
+      },
     );
-  }
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -155,16 +152,15 @@ export const SignInView = () => {
                     type="button"
                     className="w-full"
                     onClick={() => {
-                      onSocial("google")
+                      onSocial("google");
                     }}
                     disabled={pending}
                   >
                     <FaGoogle />
-
                   </Button>
                   <Button
                     onClick={() => {
-                      onSocial("github")
+                      onSocial("github");
                     }}
                     disabled={pending}
                     variant="outline"
@@ -172,7 +168,6 @@ export const SignInView = () => {
                     className="w-full"
                   >
                     <FaGithub />
-
                   </Button>
                 </div>
                 <div className="text-center text-sm">
@@ -188,22 +183,16 @@ export const SignInView = () => {
             </form>
           </Form>
 
-          <div className="bg-radial from-green-700 to-green-900 relative hidden md:flex flex-col gap-y-4 items-center justify-center">
+          <div className="bg-radial from-sidebar-accent to-sidebar relative hidden md:flex flex-col gap-y-4 items-center justify-center">
             <img src="/logo.svg" alt="Image" className="h-[92px] w-[92px]" />
             <p className="text-2xl font-semibold text-white">Meet.AI</p>
           </div>
         </CardContent>
       </Card>
       <div className="text-muted-foreground *:[a]:hover:text-primary text-center text-xs text-balance *:[a]:underline *:[a]:underline-offset-4">
-        By clicking continue, you agree to our {" "}
-        <Link href="/terms-of-service">
-          Terms of Service
-        </Link>
-        {" "}
-        and{" "}
-        <Link href="/privacy-policy">
-          Privacy Policy
-        </Link>
+        By clicking continue, you agree to our{" "}
+        <Link href="/terms-of-service">Terms of Service</Link> and{" "}
+        <Link href="/privacy-policy">Privacy Policy</Link>
       </div>
     </div>
   );
