@@ -3,7 +3,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { OctagonAlert } from "lucide-react";
 import { useForm } from "react-hook-form";
-import { FaGoogle, FaGithub } from "react-icons/fa"
+import { FaGoogle, FaGithub } from "react-icons/fa";
 
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
@@ -22,12 +22,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-const formSchema = z.object({
-  name: z.string().min(1, { message: "Name is required" }),
-  email: z.string().email(),
-  password: z.string().min(1, { message: "Password is required" }),
-  confirmPassword: z.string().min(1, { message: "Confirm Password is required" }),
-})
+const formSchema = z
+  .object({
+    name: z.string().min(1, { message: "Name is required" }),
+    email: z.string().email(),
+    password: z.string().min(1, { message: "Password is required" }),
+    confirmPassword: z
+      .string()
+      .min(1, { message: "Confirm Password is required" }),
+  })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
     path: ["confirmPassword"],
@@ -37,8 +40,6 @@ export const SignUpView = () => {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-
-
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -51,46 +52,46 @@ export const SignUpView = () => {
   });
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
-    setError(null)
-    setPending(true)
+    setError(null);
+    setPending(true);
 
-
-    authClient.signUp.email({
-      email: data.email,
-      password: data.password,
-      name: data.name,
-      callbackURL: "/",
-    },
+    authClient.signUp.email(
+      {
+        email: data.email,
+        password: data.password,
+        name: data.name,
+        callbackURL: "/",
+      },
       {
         onSuccess: () => {
-          setPending(false)
+          setPending(false);
           router.push("/");
         },
         onError: ({ error }) => {
           setError(error.message);
-        }
-      }
+        },
+      },
     );
-  }
+  };
   const onSocial = async (provider: "github" | "google") => {
-    setError(null)
-    setPending(true)
+    setError(null);
+    setPending(true);
 
-
-    authClient.signIn.social({
-      provider: provider,
-    },
+    authClient.signIn.social(
+      {
+        provider: provider,
+      },
       {
         onSuccess: () => {
-          setPending(false)
+          setPending(false);
           router.push("/");
         },
         onError: ({ error }) => {
           setError(error.message);
-        }
-      }
+        },
+      },
     );
-  }
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -100,7 +101,9 @@ export const SignUpView = () => {
             <form onSubmit={form.handleSubmit(onSubmit)} className="p-6 md:p-8">
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col items-center text-center">
-                  <h1 className="text-2xl font-bold">Let&apos;s get you started</h1>
+                  <h1 className="text-2xl font-bold">
+                    Let&apos;s get you started
+                  </h1>
                   <p className="text-muted-foreground text-balance">
                     Create your account
                   </p>
@@ -199,7 +202,7 @@ export const SignUpView = () => {
                 <div className="grid  grid-cols-2 gap-4">
                   <Button
                     onClick={() => {
-                      onSocial("google")
+                      onSocial("google");
                     }}
                     disabled={pending}
                     variant="outline"
@@ -210,7 +213,7 @@ export const SignUpView = () => {
                   </Button>
                   <Button
                     onClick={() => {
-                      onSocial("github")
+                      onSocial("github");
                     }}
                     disabled={pending}
                     variant="outline"
@@ -233,22 +236,16 @@ export const SignUpView = () => {
             </form>
           </Form>
 
-          <div className="bg-radial from-green-700 to-green-900 relative hidden md:flex flex-col gap-y-4 items-center justify-center">
+          <div className="bg-radial from-sidebar-accent to-sidebar relative hidden md:flex flex-col gap-y-4 items-center justify-center">
             <img src="/logo.svg" alt="Image" className="h-[92px] w-[92px]" />
             <p className="text-2xl font-semibold text-white">Meet.AI</p>
           </div>
         </CardContent>
       </Card>
       <div className="text-muted-foreground *:[a]:hover:text-primary text-center text-xs text-balance *:[a]:underline *:[a]:underline-offset-4">
-        By clicking continue, you agree to our {" "}
-        <Link href="/terms-of-service">
-          Terms of Service
-        </Link>
-        {" "}
-        and{" "}
-        <Link href="/privacy-policy">
-          Privacy Policy
-        </Link>
+        By clicking continue, you agree to our{" "}
+        <Link href="/terms-of-service">Terms of Service</Link> and{" "}
+        <Link href="/privacy-policy">Privacy Policy</Link>
       </div>
     </div>
   );
